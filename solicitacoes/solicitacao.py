@@ -25,6 +25,23 @@ class SolicitacaoCompra:
         self.itens = []
         self.status = AGUARDANDO
         self.historico = []
+        
+    # Monta uma solicitação com os dados que vieram do banco.
+    @classmethod
+    def do_banco(cls, linha, itens, historico):
+        pedido = cls(
+            linha["numero"],
+            linha["unidade"],
+            linha["solicitante"],
+            linha["supervisor"]
+        )
+
+        pedido.status = linha["status"]
+        pedido.itens = itens
+        pedido.historico = historico
+
+        return pedido
+
 
         self._registrar(solicitante, "Solicitação aberta")
 

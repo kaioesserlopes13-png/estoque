@@ -81,7 +81,9 @@ def criar(quem, itens):
         raise recusado("Seu cadastro não tem supervisor.")
 
     pedido = SolicitacaoCompra(repo.proximo_numero(), "Lages", quem.matricula, quem.supervisor)
-
+    if len(itens) == 0:
+     raise recusado("Inclua pelo menos um item.")
+    
     for item in itens:
 
         produto = repo_produtos.buscar(item["codigo"])
@@ -99,12 +101,12 @@ def criar(quem, itens):
  
 
  
-
 def aprovar(quem, numero):
-
     pedido = _buscar_ou_404(numero)
 
     _conferir(pedido.aprovar(quem))
+
+    repo.atualizar(pedido)
 
     return pedido.para_dicionario()
 
@@ -129,6 +131,7 @@ def avancar(quem, numero):
     pedido = _buscar_ou_404(numero)
 
     _conferir(pedido.avancar(quem))
+    repo.atualizar(pedido)
 
     return pedido.para_dicionario()
 
